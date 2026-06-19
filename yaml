@@ -1,0 +1,47 @@
+databases:
+  - name: smart-meal-db
+    databaseName: pantry_db
+    user: meal_user
+    ipAllowList: [] # Allow all connections (strictly for free tier)
+    plan: free
+
+services:
+  - type: redis
+    name: smart-meal-redis
+    plan: free
+
+  - type: web
+    name: smart-meal-api
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port 8000
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: smart-meal-db
+          property: connectionString
+      - key: REDIS_URL
+        fromService:
+          name: smart-meal-redis
+          property: connectionString
+      - key: OPENAI_API_KEY
+        sync: false # You'll manually enter this in the Render dashboard
+      - key: FRONTEND_URL
+        value: https://smart-meal-web.vercel.app # We'll set this up in Step 2
+      - key: DEMO_USER_ID
+        value: 550e8400-e29b-41d4-a716-446655440000
+
+  - type: worker
+    name: smart-meal-worker
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: celery -A app.tasks.celery_app worker --loglevel=info
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: smart-meal-db
+          property: connectionString
+      - key: REDIS_URL
+        fromService:
+          name: smart-meal-redis
+          property: connectionString
