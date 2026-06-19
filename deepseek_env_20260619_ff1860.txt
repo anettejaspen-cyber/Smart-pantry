@@ -1,0 +1,4 @@
+OPENAI_API_KEY=sk-xxxxxxxxxxxxxxxxxxxxxx
+DATABASE_URL=postgresql://meal_user:meal_pass@db:5432/pantry_db
+REDIS_URL=redis://redis:6379/0
+DEMO_USER_ID=550e8400-e29b-41d4-a716-446655440000

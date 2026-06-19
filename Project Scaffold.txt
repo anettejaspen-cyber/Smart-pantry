@@ -1,0 +1,24 @@
+smart-meal-sync/
+├── backend/
+│   ├── app/
+│   │   ├── __init__.py
+│   │   ├── main.py          # FastAPI router & endpoints
+│   │   ├── models.py        # SQLAlchemy DB models
+│   │   ├── schemas.py       # Pydantic request/response models
+│   │   ├── ai_service.py    # GPT-4o-mini logic + OCR
+│   │   └── tasks.py         # Celery background jobs
+│   ├── requirements.txt
+│   ├── Dockerfile
+│   └── .env.example
+├── worker/
+│   ├── Dockerfile
+│   └── celery_worker.py     # Celery app entrypoint
+├── frontend/
+│   ├── src/
+│   │   ├── App.js
+│   │   ├── UploadReceipt.js
+│   │   └── PantryList.js
+│   ├── public/
+│   ├── package.json
+│   └── Dockerfile
+└── docker-compose.yml
